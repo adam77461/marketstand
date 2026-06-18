@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sku-001",
+    "title": "Noise-Cancelling Wireless Headphones",
+    "price": 89.99,
+    "original_price": 129.99,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "rating": 4.6,
+    "rating_count": 3420,
+    "category": "Electronics",
+    "badge": "Best Seller",
+    "prime": true,
+    "stock": 42,
+    "description": "Over-ear wireless headphones with active noise cancellation, 30-hour battery life, and a foldable design for travel.",
+    "created_at": "2026-06-18"
+  },
+  {
+    "id": "sku-002",
+    "title": "Stainless Steel French Press Coffee Maker, 34oz",
+    "price": 24.5,
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500",
+    "rating": 4.4,
+    "rating_count": 1875,
+    "category": "Home & Kitchen",
+    "prime": true,
+    "stock": 3,
+    "description": "Double-wall insulated French press that keeps coffee hot for longer. Dishwasher-safe stainless steel construction.",
+    "created_at": "2026-06-18"
+  },
+  {
+    "id": "sku-003",
+    "title": "Mechanical Gaming Keyboard, RGB Backlit",
+    "price": 54.99,
+    "original_price": 69.99,
+    "rating": 4.2,
+    "rating_count": 940,
+    "category": "Electronics",
+    "badge": "Deal",
+    "stock": 0,
+    "description": "Tactile mechanical switches with customizable RGB lighting and a durable aluminum frame.",
+    "created_at": "2026-06-18"
+  },
+  {
+    "id": "sku-004",
+    "title": "Organic Cotton Bath Towel Set (6-Piece)",
+    "price": 32.0,
+    "rating": 4.8,
+    "rating_count": 612,
+    "category": "Home & Kitchen",
+    "prime": true,
+    "stock": 18,
+    "created_at": "2026-06-18"
+  },
+  {
+    "id": "sku-005",
+    "title": "Adjustable Dumbbell Set, 5-25 lbs",
+    "price": 119.99,
+    "image": "https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=500",
+    "rating": 4.5,
+    "rating_count": 287,
+    "category": "Sporting Goods",
+    "badge": "New",
+    "stock": 9,
+    "description": "Space-saving adjustable dumbbells that replace 10 sets of weights. Quick-turn dial system for fast changes.",
+    "created_at": "2026-06-18"
+  }
+]

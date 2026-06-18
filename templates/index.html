@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketstand</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">market<span class="logo-accent">stand</span></a>
+
+    <div class="deliver">
+      <i class="ti ti-map-pin" aria-hidden="true"></i>
+      <div class="deliver-text">
+        <span class="deliver-label">Deliver to</span>
+        <span class="deliver-value"> Asgard - Earth</span>
+      </div>
+    </div>
+
+    <form class="search-bar" onsubmit="return false;">
+      <select class="search-dept" id="deptFilter">
+        <option value="">All</option>
+      </select>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search products" autocomplete="off">
+      <button class="search-btn" aria-label="Search" type="submit">
+        <i class="ti ti-search" aria-hidden="true"></i>
+      </button>
+    </form>
+
+    <div class="account">
+      <span id="user" class="account-greeting" onload="Getuser()">Sign in</span>
+      <span class="account-sub">Account &amp; Lists</span>
+    </div>
+
+    <div class="orders">
+      <span class="account-greeting">Returns</span>
+      <span class="account-sub">&amp; Orders</span>
+    </div>
+
+    <button class="cart" id="cartBtn" aria-label="Cart">
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+      <span class="cart-count" id="cartCount">0</span>
+      <span class="cart-label">Cart</span>
+    </button>
+  </div>
+
+  <nav class="subnav" id="subnav">
+    <span class="subnav-item subnav-all"><i class="ti ti-menu-2" aria-hidden="true"></i> All</span>
+    <!-- category pills injected from product data -->
+  </nav>
+</header>
+<div id="login-view">
+  <div class="login-glow"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <svg width="32" height="32" viewBox="0 0 32 32">
+        <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="#9B7EFF"/>
+        <polygon points="16,7 25,12 25,22 16,27 7,22 7,12" fill="rgba(20,20,30,.95)"/>
+        <polygon points="16,11 21,14 21,20 16,23 11,20 11,14" fill="#9B7EFF"/>
+      </svg>
+      <div><div class="lt">ProtoAGI</div><div class="ls">agent · tool use · memory</div></div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" id="ltab-login" onclick="showLoginTab('login')">Sign in</button>
+      <button class="login-tab" id="ltab-register" onclick="showLoginTab('register')">Register</button>
+    </div>
+    <div id="login-form">
+      <div class="login-field"><label>Username</label><input id="l-user" type="text" placeholder="your username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="login-field"><label>Password</label><input id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="login-btn" id="login-btn" onclick="doLogin()">Sign in →</button>
+    </div>
+    <div id="register-form" style="display:none">
+      <div class="login-field"><label>Username</label><input id="r-user" type="text" placeholder="choose a username" autocomplete="username" onkeydown="if(event.key==='Enter')doRegister()"></div>
+      <div class="login-field"><label>Password</label><input id="r-pass" type="password" placeholder="min 6 characters" autocomplete="new-password" onkeydown="if(event.key==='Enter')doRegister()"></div>
+      <button class="login-btn" id="register-btn" onclick="doRegister()">Create account →</button>
+    </div>
+    <div class="login-err" id="login-err"></div>
+    <div class="login-note">Your conversations and memories are private to your account.</div>
+  </div>
+</div>
+
+<main class="page">
+
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Nothing here yet</h1>
+      <p>This storefront is empty. Add products with your data source and they'll show up below automatically.</p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <h2 class="results-heading" id="resultsHeading">All products</h2>
+    <div class="sort">
+      <label for="sortSelect">Sort by:</label>
+      <select id="sortSelect">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating-desc">Avg. Customer Review</option>
+        <option value="newest">Newest Arrivals</option>
+      </select>
+    </div>
+  </div>
+
+  <section class="grid" id="productGrid">
+    <!-- product cards injected here -->
+  </section>
+
+  <div class="empty-state" id="emptyState">
+    <i class="ti ti-package" aria-hidden="true"></i>
+    <h3>No products to show</h3>
+    <p>Once products are added to <code>products.json</code>, they'll appear in this grid.</p>
+  </div>
+
+</main>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3>Your cart</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty-msg">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">$0.00</span>
+    </div>
+    <button class="checkout-btn">Proceed to checkout</button>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<footer class="site-footer">
+  <p>Marketstand — demo storefront. Not a real store.</p>
+</footer>
+
+<!-- Product detail modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="productModal"></div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
